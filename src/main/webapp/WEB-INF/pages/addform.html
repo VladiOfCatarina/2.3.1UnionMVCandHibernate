@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add form</title>
+</head>
+<body>
+<form th:action="@{/users/adding}" th:object="${user}" method="post">
+    <input type="text" th:field="${user.name}" placeholder="Enter name" required/>
+    <hr/>
+    <input type="text" th:field="${user.surname}" placeholder="Enter surname" required/>
+    <hr/>
+    <input type="date" th:field="${user.birthday}" placeholder="Enter your birthday" required/>
+    <hr/>
+    <input type="email" th:field="${user.email}" placeholder="Enter your email"/>
+    <hr/>
+    <div>
+        <p>Can drive?</p>
+        <select th:field="${user.candrive}" >
+            <option th:value="true">Yes</option>
+            <option th:value="false">No</option>
+        </select>
+    </div>
+    <button type="submit">Create user</button>
+    <br/>
+    <a th:href="@{/users}">Back to users list</a>
+</form>
+</body>
+</html>
