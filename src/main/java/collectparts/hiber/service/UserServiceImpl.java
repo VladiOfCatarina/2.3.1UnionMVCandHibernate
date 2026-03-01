@@ -30,11 +30,6 @@ public class UserServiceImpl implements UserService {
         return userDao.getUserById(id);
     }
 
-    @Transactional
-    @Override
-    public User update(User user) {
-        return userDao.update(user);
-    }
 
     @Transactional
     @Override
@@ -44,13 +39,13 @@ public class UserServiceImpl implements UserService {
 
     @Transactional
     @Override
-    public List<User> listUsers() {
-        return userDao.listUsers();
+    public void edit(User user) {
+        userDao.edit(user);
     }
 
     @Transactional
     @Override
-    public Optional<User> getUserByFullname(String name, String surname) {
-        return userDao.getUserByFullname(name, surname);
+    public List<User> listUsers() {
+        return userDao.listUsers();
     }
 }

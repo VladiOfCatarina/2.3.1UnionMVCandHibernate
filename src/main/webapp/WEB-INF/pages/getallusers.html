@@ -9,20 +9,24 @@
             border-collapse: collapse;
             margin-top: 20px;
         }
+
         th, td {
             border: 1px solid #ddd;
             padding: 8px;
             text-align: left;
         }
+
         th {
             background-color: #007bff;
             color: white;
         }
+
         .links-container {
             margin-top: 20px;
             display: flex;
             gap: 20px;
         }
+
         .links-container a {
             text-decoration: none;
             padding: 10px 20px;
@@ -30,6 +34,7 @@
             color: white;
             border-radius: 5px;
         }
+
         .filter-form {
             margin-bottom: 20px;
             padding: 15px;
@@ -69,7 +74,7 @@
     </thead>
     <tbody>
     <tr th:each="user : ${users}">
-        <td th:id="${user.getId()}">Id</td>
+        <td th:text="${user.id}">Id</td>
         <td th:text="${user.name}">Name</td>
         <td th:text="${user.surname}">Surname</td>
         <td th:text="${user.birthday}">Birthday</td>
@@ -82,6 +87,8 @@
 <div class="links-container">
     <a th:href="@{/users/adding}">Add new user</a>
     <a th:href="@{/users/getuserbyid}">Get user by id</a>
+    <a th:href="@{/users/deleteuser}">Delete user</a>
+    <a th:href="@{/users/edituser}">Edit user</a>
 </div>
 
 </body>

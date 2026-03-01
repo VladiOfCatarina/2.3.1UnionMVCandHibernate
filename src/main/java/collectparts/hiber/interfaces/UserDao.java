@@ -11,12 +11,10 @@ public interface UserDao {
 
     Optional<User> getUserById(Long id);
 
-    User update(User user);
-
     void delete(User user);
 
     List<User> listUsers();
 
-    Optional<User> getUserByFullname(String name, String surname);
+    void edit(User user);
 
 }

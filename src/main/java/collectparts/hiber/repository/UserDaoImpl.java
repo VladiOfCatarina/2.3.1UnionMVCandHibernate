@@ -2,9 +2,11 @@ package collectparts.hiber.repository;
 
 import collectparts.hiber.entity.User;
 import collectparts.hiber.interfaces.UserDao;
+
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.TypedQuery;
+
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -19,7 +21,6 @@ public class UserDaoImpl implements UserDao {
     public UserDaoImpl() {
 
     }
-
 
     @Override
     public User add(User user) {
@@ -39,13 +40,11 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
-    public User update(User user) {
-        return entityManager.merge(user);
-    }
-
-    @Override
     public void delete(User user) {
-        entityManager.remove(entityManager.contains(user) ? user : entityManager.merge(user));
+        if (!entityManager.contains(user)) {
+            user = entityManager.merge(user);
+        }
+        entityManager.remove(user);
     }
 
     @Override
@@ -53,17 +52,13 @@ public class UserDaoImpl implements UserDao {
         TypedQuery<User> query = entityManager.createQuery("FROM User", User.class);
         return query.getResultList();
     }
-    //Этот метод
 
     @Override
-    public Optional<User> getUserByFullname(String name, String surname) {
-        String hql = "FROM User u WHERE u.name = :name AND u.surname = :surname";
-        TypedQuery<User> query = entityManager.createQuery(hql, User.class);
-        query.setParameter("name", name);
-        query.setParameter("surname", surname);
-        List<User> result = query.getResultList();
-
-        return result.stream().findFirst();
+    public void edit(User user) {
+        if (!entityManager.contains(user)) {
+            user = entityManager.merge(user);
+        }
+        entityManager.merge(user);
     }
 
 

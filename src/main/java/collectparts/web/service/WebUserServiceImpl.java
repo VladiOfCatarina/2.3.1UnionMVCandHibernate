@@ -36,5 +36,14 @@ public class WebUserServiceImpl implements WebUserService {
         return userService.getUserById(id);
     }
 
+    @Override
+    public void delete(User user) {
+        userService.delete(user);
+    }
+
+    @Override
+    public void edit(User user) {
+        userService.edit(user);
+    }
 
 }
